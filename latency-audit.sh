@@ -33,6 +33,15 @@ read_value 'kernel.timer_migration' "$PROC_ROOT/sys/kernel/timer_migration"
 read_value 'vm.stat_interval' "$PROC_ROOT/sys/vm/stat_interval"
 read_value 'kernel.sched_autogroup_enabled' "$PROC_ROOT/sys/kernel/sched_autogroup_enabled"
 
+printf '\nCPU topology\n'
+read_value 'online CPUs' "$SYS_ROOT/devices/system/cpu/online"
+model=$(awk -F ': *' '/^model name[[:space:]]*:/ { print $2; exit }' "$PROC_ROOT/cpuinfo" 2>/dev/null || true)
+if [[ -n $model ]]; then
+  printf '%-30s %s\\n' 'CPU model' "$model"
+else
+  printf '%-30s %s\\n' 'CPU model' 'unavailable'
+fi
+
 printf '\nCPU frequency policies\n'
 found=0
 for policy in "$SYS_ROOT"/devices/system/cpu/cpufreq/policy[0-9]*; do
