@@ -37,7 +37,7 @@ printf '\nCPU topology\n'
 read_value 'online CPUs' "$SYS_ROOT/devices/system/cpu/online"
 model=$(awk -F ': *' '/^model name[[:space:]]*:/ { print $2; exit }' "$PROC_ROOT/cpuinfo" 2>/dev/null || true)
 if [[ -n $model ]]; then
-  printf '%-30s %s\\n' 'CPU model' "$model"
+  printf '%-30s %s\n' 'CPU model' "$model"
 else
   printf '%-30s %s\\n' 'CPU model' 'unavailable'
 fi
